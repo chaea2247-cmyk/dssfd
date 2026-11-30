@@ -1,0 +1,5 @@
+starting-balance: 1000.0
+starting-nation-balance: 10000.0
+nation-create-cost: 5000.0
+currency-symbol: '$'
+max-nation-name-length: 16
