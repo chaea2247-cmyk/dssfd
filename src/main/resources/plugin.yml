@@ -1,0 +1,28 @@
+name: CaeaNations
+version: 1.0.0
+main: com.caea.nations.CaeaNations
+api-version: '1.21'
+author: CAEA
+description: Nation economy and war plugin for Paper 1.21.4
+commands:
+  nation:
+    description: Nation management
+    usage: /nation <create|info|list|join|leave>
+  money:
+    description: Check balance
+    usage: /money
+  pay:
+    description: Transfer money
+    usage: /pay <player> <amount>
+  war:
+    description: Nation war management
+    usage: /war <declare|list|peace>
+  military:
+    description: Military information
+    usage: /military
+  caea:
+    description: Admin command
+    usage: /caea reload
+permissions:
+  caea.admin:
+    default: op
