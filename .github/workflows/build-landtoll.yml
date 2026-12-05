@@ -1,0 +1,29 @@
+name: Build LandTollPlugin
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'LandTollPlugin/**'
+      - '.github/workflows/build-landtoll.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build plugin JAR
+        working-directory: LandTollPlugin
+        run: mvn --batch-mode --update-snapshots package
+      - name: Upload compiled plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: LandTollPlugin-1.0.0
+          path: LandTollPlugin/target/land-toll-plugin-1.0.0.jar
+          if-no-files-found: error
