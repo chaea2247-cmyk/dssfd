@@ -1,0 +1,3 @@
+default-toll: 1
+claim-material: WHITE_CONCRETE
+save-file: lands.yml
