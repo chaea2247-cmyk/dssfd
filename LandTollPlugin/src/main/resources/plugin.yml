@@ -1,0 +1,16 @@
+name: LandTollPlugin
+version: 1.0.0
+main: com.chaea.landtoll.LandTollPlugin
+api-version: '1.21'
+author: chaea2247-cmyk
+description: Claim ground blocks and charge emerald tolls.
+commands:
+  땅:
+    description: 땅 점령 및 통행료 설정
+    usage: /땅 <통행료|여기통행료|초기화>
+    permission: landtoll.use
+permissions:
+  landtoll.use:
+    default: true
+  landtoll.admin:
+    default: op
