@@ -1,0 +1,43 @@
+name: Build CustomCrops plugin
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-customcrops.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout CustomCrops upstream source
+        uses: actions/checkout@v4
+        with:
+          repository: Xiao-MoMi/Custom-Crops
+          ref: main
+          path: Custom-Crops
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build plugin
+        working-directory: Custom-Crops
+        run: ./gradlew build --no-daemon
+
+      - name: Upload plugin JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: CustomCrops-JARs
+          path: |
+            Custom-Crops/**/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
