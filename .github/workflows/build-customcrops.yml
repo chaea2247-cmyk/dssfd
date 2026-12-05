@@ -29,6 +29,10 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Make Gradle wrapper executable
+        working-directory: Custom-Crops
+        run: chmod +x gradlew
+
       - name: Build plugin
         working-directory: Custom-Crops
         run: ./gradlew build --no-daemon
